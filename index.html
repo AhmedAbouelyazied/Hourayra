@@ -38,8 +38,8 @@ nav.sections a[aria-current="true"]{background:var(--teal);border-color:var(--te
 .btn{font:inherit;font-weight:700;padding:6px 20px;border-radius:10px;border:none;background:var(--teal);color:var(--on);cursor:pointer}
 .btn:disabled{opacity:.35;cursor:default}
 footer{color:var(--muted);text-align:center;font-size:14px;padding:30px 0 50px}
-:root{--fa:#e0453a;--ka:#2c7be5;--da:#1f9d55;--ok:#1f9d55;--sky:#e7f3f7}
-@media (prefers-color-scheme:dark){:root{--fa:#ff7d70;--ka:#6aa8ff;--da:#5fd28d;--ok:#5fd28d;--sky:#1d2a2e}}
+:root{--fa:#e0453a;--ka:#2c7be5;--da:#1f9d55;--su:#8a8f98;--ok:#1f9d55;--sky:#e7f3f7}
+@media (prefers-color-scheme:dark){:root{--fa:#ff7d70;--ka:#6aa8ff;--da:#5fd28d;--su:#a9afb8;--ok:#5fd28d;--sky:#1d2a2e}}
 body{overscroll-behavior:none}
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .top{display:flex;align-items:center;gap:10px;padding:12px 0}
@@ -124,7 +124,23 @@ details.parent summary{cursor:pointer;color:var(--muted)}
 .mk>span{grid-area:1/1;justify-self:start;-webkit-text-stroke:2px currentColor;white-space:nowrap}
 .mk .l1{color:var(--c)}
 .mk .l2{color:var(--ink)}
-.c-a{--c:var(--fa)}.c-i{--c:var(--ka)}.c-u{--c:var(--da)}
+.c-a{--c:var(--fa)}.c-i{--c:var(--ka)}.c-u{--c:var(--da)}.c-o{--c:var(--su)}
+.ink{display:inline-flex;direction:rtl;align-items:baseline}
+.ink .mk{font-size:inherit}
+.ink{font-size:64px}.ink.big{font-size:min(19vw,92px)}
+.card.wcard{padding:6px 14px;min-width:min(30vw,170px)}
+.opts .card.wcard{width:auto}
+.reader{display:flex;flex-direction:column;align-items:center;gap:12px}
+.picc{width:150px;min-height:120px}.picc .pic{font-size:76px}
+.pic.small{font-size:40px}
+.parts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.card.part{min-width:96px;min-height:110px}
+.card:disabled{cursor:default;opacity:.45}
+.card.part.seen,.card.whole.ok{opacity:1}
+.card.next{opacity:1;border-color:var(--accent);animation:pulse 1.6s infinite}
+.say.hintb{width:64px;height:64px;font-size:30px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.disc .ball{position:absolute;bottom:-8px;left:-8px;width:44px;height:44px;background:var(--card);border-radius:50%}
+.disc .ball svg{width:44px;height:44px}
 .opts .mk,.opts .lt{font-size:min(20vw,104px)}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 .row .card{width:min(28vw,150px)}
@@ -198,13 +214,18 @@ dialog .warn{background:var(--rose);color:#fff}
 </dialog>
 
 <script>
-const D={"lines":[{"id":"nl-welcome","lang":"nl","text":"Hallo! Ik ben Hurayra, een klein katje. Ik ben mijn bolletje wol kwijt. Help je me zoeken? Dan leren we samen Arabisch!"},{"id":"ar-salam","lang":"ar","text":"السَّلَامُ عَلَيْكُمْ! أَنَا هُرَيْرَةُ.","tts":"السَّلَامُ عَلَيْكُمْ! أَنَا هُرَيْرَة."},{"id":"nl-map","lang":"nl","text":"Tik op een eiland om te beginnen."},{"id":"nl-locked","lang":"nl","text":"Dit eiland is nog dicht. Speel eerst het vorige eiland."},{"id":"nl-l1-explore","lang":"nl","text":"Tik op een plaatje en luister naar het Arabische woord."},{"id":"nl-l1-play","lang":"nl","text":"Luister goed. Tik op het juiste plaatje."},{"id":"nl-l2-explore","lang":"nl","text":"Elk Arabisch geluid heeft een vorm. Tik op een vorm en luister."},{"id":"nl-l2-play","lang":"nl","text":"Luister naar het woord. Met welke vorm begint het?"},{"id":"nl-l2-trace","lang":"nl","text":"Teken de vorm met je vinger."},{"id":"nl-l3-explore","lang":"nl","text":"Kijk! Een klein gekleurd streepje verandert het geluid. Tik en luister, en kijk naar mijn mondje."},{"id":"nl-l3-play","lang":"nl","text":"Luister. Welk geluid hoor je?"},{"id":"nl-l3-length","lang":"nl","text":"Is het geluid kort of lang? Kort gaat in het kleine mandje. Lang gaat in het grote mandje."},{"id":"nl-l3-mouth","lang":"nl","text":"Kijk naar mijn mondje. Welk geluid maak ik?"},{"id":"nl-again","lang":"nl","text":"Miauw! Nog een keer?"},{"id":"nl-done","lang":"nl","text":"Goed gedaan! Je hebt een stukje van mijn bolletje wol gevonden!"},{"id":"nl-finish","lang":"nl","text":"Hoera! Mijn bolletje wol is weer helemaal heel. Dank je wel! Tot de volgende keer!"},{"id":"ar-great","lang":"ar","text":"رَائِعٌ!","tts":"رَائِع!"},{"id":"ar-excellent","lang":"ar","text":"مُمْتَازٌ!","tts":"مُمْتَاز!"},{"id":"ar-mashallah","lang":"ar","text":"مَا شَاءَ اللَّهُ!"},{"id":"ar-shukran","lang":"ar","text":"شُكْرًا!"}],"words":[{"id":"w-qitta","ar":"قِطَّة","nl":"kat","pic":"🐱"},{"id":"w-bab","ar":"بَابْ","nl":"deur","pic":"🚪"},{"id":"w-mawz","ar":"مَوْزْ","nl":"banaan","pic":"🍌"},{"id":"w-tuffaha","ar":"تُفَّاحَة","nl":"appel","pic":"🍎"},{"id":"w-shams","ar":"شَمْسْ","nl":"zon","pic":"☀️"},{"id":"w-qamar","ar":"قَمَرْ","nl":"maan","pic":"🌙"},{"id":"w-samaka","ar":"سَمَكَة","nl":"vis","pic":"🐟"},{"id":"w-bayt","ar":"بَيْتْ","nl":"huis","pic":"🏠"},{"id":"w-kura","ar":"كُرَة","nl":"bal","pic":"⚽"},{"id":"w-kitab","ar":"كِتَابْ","nl":"boek","pic":"📖"},{"id":"w-maa","ar":"مَاءْ","nl":"water","pic":"💧"},{"id":"w-warda","ar":"وَرْدَة","nl":"roos","pic":"🌹"},{"id":"w-jamal","ar":"جَمَلْ","nl":"kameel","pic":"🐫"},{"id":"w-fil","ar":"فِيلْ","nl":"olifant","pic":"🐘"},{"id":"w-batta","ar":"بَطَّة","nl":"eend","pic":"🦆"},{"id":"w-najma","ar":"نَجْمَة","nl":"ster","pic":"⭐"},{"id":"w-namir","ar":"نَمِرْ","nl":"tijger","pic":"🐯"},{"id":"w-sayyara","ar":"سَيَّارَة","nl":"auto","pic":"🚗"}],"letters":[{"id":"l-b","ch":"ب","sound":"بْ، بْ، بَطَّة","word":"w-batta","nl":"een bootje met een stip eronder","start":["w-batta","w-bab","w-bayt"]},{"id":"l-n","ch":"ن","sound":"نْ، نْ، نَجْمَة","word":"w-najma","nl":"een kommetje met een stip erin","start":["w-najma","w-namir"]},{"id":"l-m","ch":"م","sound":"مْ، مْ، مَوْز","word":"w-mawz","nl":"een rond hoofdje met een staartje","start":["w-mawz","w-maa"]},{"id":"l-s","ch":"س","sound":"سْ، سْ، سَمَكَة","word":"w-samaka","nl":"golfjes, net als de zee","start":["w-samaka","w-sayyara"]}],"syllables":[{"id":"s-ba","l":"ب","v":"a","long":false,"ar":"بَ"},{"id":"s-bi","l":"ب","v":"i","long":false,"ar":"بِ"},{"id":"s-bu","l":"ب","v":"u","long":false,"ar":"بُ"},{"id":"s-baa","l":"ب","v":"a","long":true,"ar":"بَا","tts":"بَااا"},{"id":"s-bii","l":"ب","v":"i","long":true,"ar":"بِي","tts":"بِيي"},{"id":"s-buu","l":"ب","v":"u","long":true,"ar":"بُو","tts":"بُوو"},{"id":"s-ma","l":"م","v":"a","long":false,"ar":"مَ"},{"id":"s-mi","l":"م","v":"i","long":false,"ar":"مِ"},{"id":"s-mu","l":"م","v":"u","long":false,"ar":"مُ"},{"id":"s-maa","l":"م","v":"a","long":true,"ar":"مَا","tts":"مَااا"},{"id":"s-mii","l":"م","v":"i","long":true,"ar":"مِي","tts":"مِيي"},{"id":"s-muu","l":"م","v":"u","long":true,"ar":"مُو","tts":"مُوو"}],"levels":[{"n":1,"icon":"👂","ar":"اِسْمَعْ","nl":"Luisteren","parent":"Uw kind hoort 18 Arabische woorden bij plaatjes en leert ze herkennen. Er wordt nog niet gelezen. Zit erbij, zeg de woorden samen na en wijs in huis dingen aan: een deur (بَاب), een bal (كُرَة).","acts":["explore-words","play-words"]},{"n":2,"icon":"✏️","ar":"اُنْظُرْ وَارْسُمْ","nl":"Kijken en tekenen","parent":"Uw kind ontdekt dat een geluid een vorm heeft: ب, ن, م en س. We noemen de letters nog niet bij hun naam, alleen bij hun klank (b, n, m, s). Laat uw kind de vorm ook in de lucht of in zand tekenen.","acts":["explore-letters","play-start","trace"]},{"n":3,"icon":"🎨","ar":"أَلْوَانُ الْأَصْوَاتِ","nl":"Gekleurde klanken","parent":"Een klein gekleurd teken verandert de klank: rood boven = a (mond open), blauw onder = i (glimlach), groen boven = u (ronde lippen). Een lange staart erachter maakt de klank lang, net als ‘man’ en ‘maan’ in het Nederlands. De namen van de tekens komen later.","acts":["explore-marks","play-marks","play-length","play-mouth"]}]};
+const D={"lines":[{"id":"nl-welcome","lang":"nl","text":"Hallo! Ik ben Hurayra, een klein katje. Ik ben mijn bolletje wol kwijt. Help je me zoeken? Dan leren we samen Arabisch!","st":0},{"id":"ar-salam","lang":"ar","text":"السَّلَامُ عَلَيْكُمْ! أَنَا هُرَيْرَةُ.","tts":"السَّلَامُ عَلَيْكُمْ! أَنَا هُرَيْرَة.","st":0},{"id":"nl-map","lang":"nl","text":"Tik op een eiland om te beginnen.","st":0},{"id":"nl-locked","lang":"nl","text":"Dit eiland is nog dicht. Speel eerst het vorige eiland.","st":0},{"id":"nl-l1-explore","lang":"nl","text":"Tik op een plaatje en luister naar het Arabische woord.","st":0},{"id":"nl-l1-play","lang":"nl","text":"Luister goed. Tik op het juiste plaatje.","st":0},{"id":"nl-l2-explore","lang":"nl","text":"Elk Arabisch geluid heeft een vorm. Tik op een vorm en luister.","st":0},{"id":"nl-l2-play","lang":"nl","text":"Luister naar het woord. Met welke vorm begint het?","st":0},{"id":"nl-l2-trace","lang":"nl","text":"Teken de vorm met je vinger.","st":0},{"id":"nl-l3-explore","lang":"nl","text":"Kijk! Een klein gekleurd streepje verandert het geluid. Tik en luister, en kijk naar mijn mondje.","st":0},{"id":"nl-l3-play","lang":"nl","text":"Luister. Welk geluid hoor je?","st":0},{"id":"nl-l3-length","lang":"nl","text":"Is het geluid kort of lang? Kort gaat in het kleine mandje. Lang gaat in het grote mandje.","st":0},{"id":"nl-l3-mouth","lang":"nl","text":"Kijk naar mijn mondje. Welk geluid maak ik?","st":0},{"id":"nl-again","lang":"nl","text":"Miauw! Nog een keer?","st":0},{"id":"nl-done","lang":"nl","text":"Goed gedaan! Je hebt een stukje van mijn bolletje wol gevonden!","st":0},{"id":"nl-finish","lang":"nl","text":"Hoera! Mijn bolletje wol is weer helemaal heel. Dank je wel! Tot de volgende keer!","st":0},{"id":"ar-great","lang":"ar","text":"رَائِعٌ!","tts":"رَائِع!","st":0},{"id":"ar-excellent","lang":"ar","text":"مُمْتَازٌ!","tts":"مُمْتَاز!","st":0},{"id":"ar-mashallah","lang":"ar","text":"مَا شَاءَ اللَّهُ!","st":0},{"id":"ar-shukran","lang":"ar","text":"شُكْرًا!","st":0},{"id":"nl-s1-welcome","lang":"nl","text":"Oh nee! Mijn blauwe bolletje wol is het letterdal in gerold. Bij elke stap die je klimt, vinden we een stukje terug. Kom je mee?","st":1},{"id":"nl-s1-syl","lang":"nl","text":"Een vorm met een gekleurd streepje maakt een geluid. Tik en luister, en kijk naar mijn mondje.","st":1},{"id":"nl-s1-stop","lang":"nl","text":"Zie je het grijze rondje? Dan stopt het geluid. Tik en luister.","st":1},{"id":"nl-s1-read","lang":"nl","text":"Kijk naar het plaatje en luister. Tik dan op de stukjes, van rechts naar links. Tik daarna op het hele woord.","st":1},{"id":"nl-s1-hear","lang":"nl","text":"Luister goed. Welke heb je gehoord?","st":1},{"id":"nl-s1-find","lang":"nl","text":"Lees het woord. Welk plaatje hoort erbij? Hulp nodig? Tik op de luidspreker.","st":1},{"id":"nl-s1-soon","lang":"nl","text":"Deze stap komt binnenkort.","st":1},{"id":"nl-s1-done","lang":"nl","text":"Goed gedaan! Weer een stukje van mijn blauwe bolletje wol!","st":1},{"id":"nl-s1-finish","lang":"nl","text":"Hoera! Mijn blauwe bolletje wol is weer helemaal heel. Jij kunt nu Arabisch lezen!","st":1},{"id":"ar-tamam","lang":"ar","text":"تَمَامْ!","st":1},{"id":"nl-s1-listen","lang":"nl","text":"Luister naar het woord. Welk plaatje hoort erbij?","st":1}],"words":[{"id":"w-qitta","ar":"قِطَّة","nl":"kat","pic":"🐱","st":0},{"id":"w-bab","ar":"بَابْ","nl":"deur","pic":"🚪","st":0},{"id":"w-mawz","ar":"مَوْزْ","nl":"banaan","pic":"🍌","st":0},{"id":"w-tuffaha","ar":"تُفَّاحَة","nl":"appel","pic":"🍎","st":0},{"id":"w-shams","ar":"شَمْسْ","nl":"zon","pic":"☀️","st":0},{"id":"w-qamar","ar":"قَمَرْ","nl":"maan","pic":"🌙","st":0},{"id":"w-samaka","ar":"سَمَكَة","nl":"vis","pic":"🐟","st":0},{"id":"w-bayt","ar":"بَيْتْ","nl":"huis","pic":"🏠","st":0},{"id":"w-kura","ar":"كُرَة","nl":"bal","pic":"⚽","st":0},{"id":"w-kitab","ar":"كِتَابْ","nl":"boek","pic":"📖","st":0},{"id":"w-maa","ar":"مَاءْ","nl":"water","pic":"💧","st":0},{"id":"w-warda","ar":"وَرْدَة","nl":"roos","pic":"🌹","st":0},{"id":"w-jamal","ar":"جَمَلْ","nl":"kameel","pic":"🐫","st":0},{"id":"w-fil","ar":"فِيلْ","nl":"olifant","pic":"🐘","st":0},{"id":"w-batta","ar":"بَطَّة","nl":"eend","pic":"🦆","st":0},{"id":"w-najma","ar":"نَجْمَة","nl":"ster","pic":"⭐","st":0},{"id":"w-namir","ar":"نَمِرْ","nl":"tijger","pic":"🐯","st":0},{"id":"w-sayyara","ar":"سَيَّارَة","nl":"auto","pic":"🚗","st":0},{"id":"w-baba","ar":"بَابَا","nl":"papa","pic":"👨","st":1},{"id":"w-mama","ar":"مَامَا","nl":"mama","pic":"👩","st":1},{"id":"w-nabat","ar":"نَبَاتْ","nl":"plant","pic":"🌱","st":1},{"id":"w-banat","ar":"بَنَاتْ","nl":"meisjes","pic":"👧👧","st":1},{"id":"w-tamam","ar":"تَمَامْ","nl":"oké, goed zo","pic":"👍","st":1}],"letters":[{"id":"l-b","ch":"ب","sound":"بْ، بْ، بَطَّة","word":"w-batta","nl":"een bootje met een stip eronder","start":["w-batta","w-bab","w-bayt"],"st":0},{"id":"l-n","ch":"ن","sound":"نْ، نْ، نَجْمَة","word":"w-najma","nl":"een kommetje met een stip erin","start":["w-najma","w-namir"],"st":0},{"id":"l-m","ch":"م","sound":"مْ، مْ، مَوْز","word":"w-mawz","nl":"een rond hoofdje met een staartje","start":["w-mawz","w-maa"],"st":0},{"id":"l-s","ch":"س","sound":"سْ، سْ، سَمَكَة","word":"w-samaka","nl":"golfjes, net als de zee","start":["w-samaka","w-sayyara"],"st":0},{"id":"l-alif","ch":"ا","sound":"بَ، بَا. مَ، مَا.","word":null,"nl":"een rechte stok. Hij maakt de klank lang","start":[],"st":1},{"id":"l-t","ch":"ت","sound":"تْ، تْ، تُفَّاحَة","word":"w-tuffaha","nl":"een bootje met twee stippen erboven","start":[],"st":1}],"syllables":[{"id":"s-ba","l":"ب","v":"a","long":false,"ar":"بَ","st":0},{"id":"s-bi","l":"ب","v":"i","long":false,"ar":"بِ","st":0},{"id":"s-bu","l":"ب","v":"u","long":false,"ar":"بُ","st":0},{"id":"s-baa","l":"ب","v":"a","long":true,"ar":"بَا","tts":"بَااا","st":0},{"id":"s-bii","l":"ب","v":"i","long":true,"ar":"بِي","tts":"بِيي","st":0},{"id":"s-buu","l":"ب","v":"u","long":true,"ar":"بُو","tts":"بُوو","st":0},{"id":"s-ma","l":"م","v":"a","long":false,"ar":"مَ","st":0},{"id":"s-mi","l":"م","v":"i","long":false,"ar":"مِ","st":0},{"id":"s-mu","l":"م","v":"u","long":false,"ar":"مُ","st":0},{"id":"s-maa","l":"م","v":"a","long":true,"ar":"مَا","tts":"مَااا","st":0},{"id":"s-mii","l":"م","v":"i","long":true,"ar":"مِي","tts":"مِيي","st":0},{"id":"s-muu","l":"م","v":"u","long":true,"ar":"مُو","tts":"مُوو","st":0},{"id":"s-ta","l":"ت","v":"a","long":false,"ar":"تَ","st":1},{"id":"s-taa","l":"ت","v":"a","long":true,"ar":"تَا","tts":"تَااا","st":1},{"id":"s-na","l":"ن","v":"a","long":false,"ar":"نَ","st":1},{"id":"s-naa","l":"ن","v":"a","long":true,"ar":"نَا","tts":"نَااا","st":1}],"stations":[{"n":0,"icon":"🏝️","ar":"جَزِيرَةُ الصَّوْتِ وَالشَّكْلِ","nl":"Eiland van klank en vorm","pieces":3,"color":"#e0607a","intro":"nl-map","done":"nl-done","finish":"nl-finish","levels":[{"n":1,"icon":"👂","ar":"اِسْمَعْ","nl":"Luisteren","parent":"Uw kind hoort 18 Arabische woorden bij plaatjes en leert ze herkennen. Er wordt nog niet gelezen. Zit erbij, zeg de woorden samen na en wijs in huis dingen aan: een deur (بَاب), een bal (كُرَة).","acts":["explore-words","play-words"]},{"n":2,"icon":"✏️","ar":"اُنْظُرْ وَارْسُمْ","nl":"Kijken en tekenen","parent":"Uw kind ontdekt dat een geluid een vorm heeft: ب, ن, م en س. We noemen de letters nog niet bij hun naam, alleen bij hun klank (b, n, m, s). Laat uw kind de vorm ook in de lucht of in zand tekenen.","acts":["explore-letters","play-start","trace"],"letters":["l-b","l-n","l-m","l-s"]},{"n":3,"icon":"🎨","ar":"أَلْوَانُ الْأَصْوَاتِ","nl":"Gekleurde klanken","parent":"Een klein gekleurd teken verandert de klank: rood boven = a (mond open), blauw onder = i (glimlach), groen boven = u (ronde lippen). Een lange staart erachter maakt de klank lang, net als ‘man’ en ‘maan’ in het Nederlands. De namen van de tekens komen later.","acts":["explore-marks","play-marks","play-length","play-mouth"]}]},{"n":1,"icon":"🏞️","ar":"وَادِي الْحُرُوفِ","nl":"Het letterdal","pieces":9,"color":"#3d8fd6","intro":"nl-s1-welcome","done":"nl-s1-done","finish":"nl-s1-finish","levels":[{"n":1,"icon":"👨‍👩‍👧","ar":"بَابَا مَامَا","nl":"Stap 1: papa en mama","parent":"Vandaag leert uw kind drie vormen: ب (b), م (m) en de rechte stok ا, die een klank lang maakt. Met het rode streepje erboven klinkt ب als 'ba'; met de stok erachter wordt het 'baa', ongeveer zoals 'a' en 'aa' in het Nederlands (man / maan). Daarna leest uw kind zijn eerste echte woorden: بَابَا (papa) en مَامَا (mama). Laat uw kind de stukjes hardop nazeggen. Spel buiten het scherm: wijs naar papa en mama en zeg samen 'baabaa', 'maamaa'.","teach":{"letters":["ا","ب","م"],"marks":["َ"]},"letters":["l-alif","l-b","l-m"],"syl":["s-ba","s-baa","s-ma","s-maa"],"read":[{"w":"w-baba","parts":["بَا","بَا"]},{"w":"w-mama","parts":["مَا","مَا"]}],"hear":["s-ba","s-baa","s-ma","s-maa","w-baba","w-mama"],"acts":["explore-letters","trace","syl","play-length","read","hear"]},{"n":2,"icon":"🚪","ar":"بَابْ","nl":"Stap 2: het geluid stopt","parent":"Vandaag leert uw kind twee nieuwe vormen: ت (t) en ن (n), en het grijze rondje boven een letter. Dat rondje betekent: de klank stopt. Zo verandert بَابَا (papa) in بَابْ (deur). Uw kind leest nu woorden als نَبَاتْ (plant), بَنَاتْ (meisjes) en تَمَامْ (oké). Laat uw kind de woorden zelf lezen en help pas als het vraagt. Spel buiten het scherm: klop op een deur in huis en zeg samen 'baab'. Zo leert uw kind ook: eerst kloppen, dan pas naar binnen.","teach":{"letters":["ت","ن"],"marks":["ْ"]},"letters":["l-t","l-n"],"syl":["s-ta","s-taa","s-na","s-naa"],"stop":["s-baa","w-bab","w-baba"],"read":[{"w":"w-bab","parts":["بَا","بْ"]},{"w":"w-tamam","parts":["تَ","مَا","مْ"]},{"w":"w-nabat","parts":["نَ","بَا","تْ"]},{"w":"w-banat","parts":["بَ","نَا","تْ"]}],"find":["w-bab","w-tamam","w-nabat","w-banat","w-baba","w-mama"],"acts":["explore-letters","trace","syl","stop","listen","read","find"],"listen":["w-bab","w-tamam","w-nabat","w-banat","w-baba","w-mama"]}]}]};
 const W=Object.fromEntries(D.words.map(w=>[w.id,w]));
 const LN=Object.fromEntries(D.lines.map(l=>[l.id,l]));
-const SY=D.syllables, LT=D.letters;
+const SY=D.syllables, LT=D.letters, ST=D.stations;
+const LTI=Object.fromEntries(LT.map(L=>[L.id,L])), SYI=Object.fromEntries(SY.map(x=>[x.id,x]));
+const W0=D.words.filter(w=>w.st===0), SY0=SY.filter(x=>x.st===0);
+ST.forEach(st=>st.levels.forEach(lv=>{ lv.S=st; lv.key=st.n+'.'+lv.n; }));
+/* نص يُنطق: كلمة أو مقطع */
+const item=id=>W[id]||SYI[id];
 const view=document.getElementById('view');
 const AUDIO='assets/audio/';
-const PRAISE=['ar-great','ar-excellent','ar-mashallah'];
+const PRAISE0=['ar-great','ar-excellent','ar-mashallah']; let PRAISE=PRAISE0;
 const ACTS={
   'explore-words':{ic:'👀',nl:'Ontdekken',intro:'nl-l1-explore'},
   'play-words':{ic:'🎮',nl:'Spelen',intro:'nl-l1-play'},
@@ -214,17 +235,29 @@ const ACTS={
   'explore-marks':{ic:'👀',nl:'Ontdekken',intro:'nl-l3-explore'},
   'play-marks':{ic:'🎮',nl:'Spelen',intro:'nl-l3-play'},
   'play-length':{ic:'📏',nl:'Kort of lang',intro:'nl-l3-length'},
-  'play-mouth':{ic:'👄',nl:'Mondje',intro:'nl-l3-mouth'}
+  'play-mouth':{ic:'👄',nl:'Mondje',intro:'nl-l3-mouth'},
+  'syl':{ic:'🎨',nl:'Klanken',intro:'nl-s1-syl'},
+  'stop':{ic:'✋',nl:'Stop!',intro:'nl-s1-stop'},
+  'read':{ic:'📖',nl:'Lezen',intro:'nl-s1-read'},
+  'hear':{ic:'👂',nl:'Luisteren',intro:'nl-s1-hear'},
+  'listen':{ic:'👂',nl:'Luisteren',intro:'nl-s1-listen'},
+  'find':{ic:'🔎',nl:'Lezen en zoeken',intro:'nl-s1-find'}
 };
 
 /* ---------- التقدم ---------- */
 const KEY='hurayra-v1';
-let S={done:{},finished:false};
+let S={done:{},finished:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+// ترحيل التقدم القديم (قبل المحطات): «2:trace» ← «0.2:trace»
+Object.keys(S.done).forEach(k=>{ if(/^\d+:/.test(k)){ S.done['0.'+k]=S.done[k]; delete S.done[k]; } });
+if(typeof S.finished!=='object') S.finished=S.finished?{0:true}:{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-const actDone=(n,a)=>!!S.done[n+':'+a];
-const lvDone=lv=>lv.acts.every(a=>actDone(lv.n,a));
-const lvOpen=lv=>lv.n===1||lvDone(D.levels.find(x=>x.n===lv.n-1));
+const actDone=(lv,a)=>!!S.done[lv.key+':'+a];
+const markDone=(lv,a)=>{ S.done[lv.key+':'+a]=true; save(); };
+const lvDone=lv=>lv.acts.every(a=>actDone(lv,a));
+const stDone=st=>st.levels.every(lvDone);
+const stOpen=st=>{ const i=ST.indexOf(st); return i===0||stDone(ST[i-1]); };
+const lvOpen=lv=>{ const L=lv.S.levels, i=L.indexOf(lv); return i===0?stOpen(lv.S):lvDone(L[i-1]); };
 
 /* ---------- أدوات ---------- */
 const el=(t,c,h)=>{const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;};
@@ -234,6 +267,25 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* حرف بعلامة ملونة: طبقة ملونة كاملة، وفوقها الحرف وحده بلون الحبر، فتبقى العلامة (والمدّ) ملونة دون كسر اتصال الحروف */
 const mk=s=>'<span class="mk c-'+s.v+'"><span class="l1">'+s.ar+'</span><span class="l2">'+s.l+(s.long?'‍':'')+'</span></span>';
+/* كلمة كاملة بعلامات ملونة: تُقسم عند الحروف التي لا تتصل بما بعدها (ا د ذ ر ز و…) فلا ينكسر اتصال،
+   ولكل قطعة طبقة لكل لون فيها علاماته وحدها، وفوقها الحروف بلا علامات بلون الحبر.
+   ألف المدّ بعد الفتحة تأخذ لون الفتحة: تُحذف من الطبقة العليا ويوضع مكانها ZWJ ليبقى الحرف قبلها متصل الشكل. */
+const MK={'\u064e':'a','\u0650':'i','\u064f':'u','\u0652':'o'};
+const NJ='اأإآءدذرزوؤةى';
+function ink(ar,cls){
+  const toks=[]; for(const ch of ar){ if(/[\u064b-\u0652\u0670]/.test(ch)&&toks.length) toks[toks.length-1].m+=ch; else toks.push({b:ch,m:''}); }
+  toks.forEach((t,i)=>{ const p=toks[i-1]; t.madd=t.b==='ا'&&!t.m&&p&&p.m.includes('\u064e')?'a':null; });
+  const chunks=[]; let cur=[];
+  toks.forEach(t=>{ cur.push(t); if(NJ.includes(t.b)){ chunks.push(cur); cur=[]; } }); if(cur.length) chunks.push(cur);
+  return '<span class="ink'+(cls?' '+cls:'')+'">'+chunks.map(c=>{
+    const madd=c[c.length-1].madd;
+    const cl=[...new Set(c.flatMap(t=>[...t.m].map(x=>MK[x]).filter(Boolean)))];
+    if(madd){ cl.splice(cl.indexOf(madd)>>>0,cl.includes(madd)?1:0); cl.push(madd); }
+    const layers=cl.map(v=>'<span class="l1 c-'+v+'">'+c.map(t=>t.b+[...t.m].filter(x=>MK[x]===v).join('')).join('')+'</span>');
+    const top=(madd?c.slice(0,-1):c).map(t=>t.b).join('');
+    return '<span class="mk">'+layers.join('')+(top?'<span class="l2">'+top+(madd?'\u200d':'')+'</span>':'')+'</span>';
+  }).join('')+'</span>';
+}
 
 /* ---------- هريرة ---------- */
 const CAT=`<svg class="cat" viewBox="0 0 200 212" role="img" aria-label="هريرة">
@@ -299,12 +351,15 @@ function confetti(){
   for(let i=0;i<40;i++){ const p=el('i'); p.style.left=Math.random()*100+'vw'; p.style.background=cols[i%cols.length]; p.style.animationDelay=Math.random()*.6+'s'; c.appendChild(p); }
   document.body.appendChild(c); setTimeout(()=>c.remove(),2800);
 }
-const yarnSvg=n=>{ // n من ٣ قطع
-  const arcs=['M32 8a24 24 0 0 1 20.8 36','M52.8 44A24 24 0 0 1 11.2 44','M11.2 44A24 24 0 0 1 32 8'];
-  return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="var(--line)" stroke-width="10"/>'
-    +arcs.map((d,i)=>i<n?'<path d="'+d+'" fill="none" stroke="#e0607a" stroke-width="10" stroke-linecap="round"/>':'').join('')
-    +(n>=3?'<path d="M20 26q12 8 24 0M18 36q14 8 28 0" stroke="#b8405a" stroke-width="2.5" fill="none"/>':'')+'</svg>';
+const yarnSvg=(st,n)=>{ // كرة صوف المحطة: n قطعة من st.pieces
+  const T=st.pieces, pt=a=>(32+24*Math.cos(a)).toFixed(1)+' '+(32+24*Math.sin(a)).toFixed(1);
+  let arcs='';
+  for(let i=0;i<Math.min(n,T);i++){ const a0=-Math.PI/2+2*Math.PI*i/T, a1=-Math.PI/2+2*Math.PI*(i+1)/T-.0001;
+    arcs+='<path d="M'+pt(a0)+'A24 24 0 0 1 '+pt(a1)+'" fill="none" stroke="'+st.color+'" stroke-width="10"'+(T<=3?' stroke-linecap="round"':'')+'/>'; }
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="var(--line)" stroke-width="10"/>'+arcs
+    +(n>=T?'<path d="M20 26q12 8 24 0M18 36q14 8 28 0" stroke="rgba(0,0,0,.3)" stroke-width="2.5" fill="none"/>':'')+'</svg>';
 };
+const got=st=>st.levels.filter(lvDone).length;
 
 /* ---------- الشاشات ---------- */
 function startScreen(){
@@ -314,19 +369,42 @@ function startScreen(){
   s.appendChild(el('h2','','مَعَ هُرَيْرَة'));
   s.appendChild(el('p','','Arabisch leren met Hurayra'));
   const go=el('button','go','▶'); go.setAttribute('aria-label','Start');
-  go.onclick=async()=>{ mapScreen(); await play(['ar-salam','nl-welcome','nl-map']); };
+  go.onclick=async()=>{ worldScreen(); await play(['ar-salam','nl-welcome']); };
   s.appendChild(go); view.appendChild(s);
 }
 
-function mapScreen(){
+/* خريطة العالم: المحطات */
+function worldScreen(){
   stop(); view.innerHTML='';
   view.appendChild(buddy());
+  const m=el('section','map'); const isles=el('div','isles');
+  let nextSet=false;
+  ST.forEach(st=>{
+    const open=stOpen(st), done=stDone(st)&&st.levels.length>=st.pieces;
+    const b=el('button','isle'+(done?' done':'')+(open?'':' locked'),
+      '<span class="disc">'+st.icon+'<span class="ball">'+yarnSvg(st,got(st))+'</span></span><span class="ar">'+st.ar+'</span><span class="nl">'+st.nl+'</span>');
+    if(open&&!done&&!nextSet){ b.classList.add('next'); nextSet=true; }
+    b.onclick=()=>{ if(open){ stationScreen(st); if(st.n>0&&!got(st)) play(st.intro); } else play('nl-locked'); };
+    isles.appendChild(b); isles.appendChild(el('div','dots','• • •'));
+  });
+  isles.appendChild(el('div','isle locked','<span class="disc">🏙️</span><span class="nl">Binnenkort</span>'));
+  m.appendChild(isles); view.appendChild(m);
+  view.querySelector('.cat').onclick=()=>play(['ar-salam','nl-map']);
+}
+
+/* محطة: مستوياتها وكرة صوفها */
+function stationScreen(st){
+  stop(); view.innerHTML='';
+  const h=el('div','lhead');
+  const back=el('button','ibtn','→'); back.setAttribute('aria-label','Terug'); back.onclick=worldScreen;
+  h.appendChild(back); h.appendChild(el('div','','<h2>'+st.icon+' '+st.ar+'</h2><small>'+st.nl+'</small>'));
+  view.appendChild(h);
+  view.appendChild(buddy());
   const m=el('section','map');
-  const got=D.levels.filter(lvDone).length;
-  const y=el('div','yarn',yarnSvg(got)); m.appendChild(y);
+  m.appendChild(el('div','yarn',yarnSvg(st,got(st))));
   const isles=el('div','isles');
   let nextSet=false;
-  D.levels.forEach((lv,i)=>{
+  st.levels.forEach(lv=>{
     const open=lvOpen(lv), done=lvDone(lv);
     const b=el('button','isle'+(done?' done':'')+(open?'':' locked'),
       '<span class="disc">'+lv.icon+'</span><span class="ar">'+lv.ar+'</span><span class="nl">'+lv.nl+'</span>');
@@ -335,22 +413,24 @@ function mapScreen(){
     isles.appendChild(b);
     isles.appendChild(el('div','dots','• • •'));
   });
-  const soon=el('div','isle locked','<span class="disc">🔤</span><span class="ar">وَادِي الْحُرُوفِ</span><span class="nl">Binnenkort</span>');
-  isles.appendChild(soon);
+  if(st.levels.length<st.pieces){
+    const soon=el('button','isle locked','<span class="disc">🪜</span><span class="nl">Binnenkort</span>');
+    soon.onclick=()=>play('nl-s1-soon'); isles.appendChild(soon);
+  }
   m.appendChild(isles); view.appendChild(m);
-  view.querySelector('.cat').onclick=()=>play(['ar-salam','nl-map']);
+  view.querySelector('.cat').onclick=()=>play(st.intro);
 }
 
 function levelScreen(lv){
   stop(); view.innerHTML='';
   const h=el('div','lhead');
-  const back=el('button','ibtn','→'); back.setAttribute('aria-label','Terug'); back.onclick=mapScreen;
+  const back=el('button','ibtn','→'); back.setAttribute('aria-label','Terug'); back.onclick=()=>stationScreen(lv.S);
   h.appendChild(back); h.appendChild(el('div','','<h2>'+lv.icon+' '+lv.ar+'</h2><small>'+lv.nl+'</small>'));
   view.appendChild(h);
   view.appendChild(buddy());
   const acts=el('div','acts');
   lv.acts.forEach(a=>{
-    const A=ACTS[a], b=el('button','act'+(actDone(lv.n,a)?' done':''),'<span class="ic">'+A.ic+'</span><span class="nl">'+A.nl+'</span>');
+    const A=ACTS[a], b=el('button','act'+(actDone(lv,a)?' done':''),'<span class="ic">'+A.ic+'</span><span class="nl">'+A.nl+'</span>');
     b.onclick=()=>RUN[a](lv,a); acts.appendChild(b);
   });
   view.appendChild(acts);
@@ -362,6 +442,7 @@ function levelScreen(lv){
 /* رأس النشاط: رجوع + هريرة + زر إعادة التعليمات */
 function actHead(lv,a){
   stop(); view.innerHTML='';
+  PRAISE=lv.S.n>=1?PRAISE0.concat('ar-tamam'):PRAISE0;
   const h=el('div','ghead');
   const back=el('button','ibtn','→'); back.setAttribute('aria-label','Terug'); back.onclick=()=>levelScreen(lv);
   h.appendChild(back);
@@ -373,21 +454,26 @@ function actHead(lv,a){
   return prog;
 }
 
+/* بعد إنجاز نشاط: قطعة صوف جديدة إن اكتمل المستوى، واحتفال كبير إن اكتملت المحطة */
+async function celebrate(lv,was){
+  const st=lv.S, now=lvDone(lv), all=stDone(st)&&st.levels.length>=st.pieces;
+  if(all&&!S.finished[st.n]){ S.finished[st.n]=true; save(); await play([pick(PRAISE),st.finish]); }
+  else if(now&&!was) await play([pick(PRAISE),st.done]);
+  else await play(pick(PRAISE));
+}
 async function finish(lv,a){
   const was=lvDone(lv);
-  S.done[lv.n+':'+a]=true; save();
-  const now=lvDone(lv), all=D.levels.every(lvDone);
+  markDone(lv,a);
+  const now=lvDone(lv);
   stop(); view.innerHTML='';
   const p=el('section','party');
   p.appendChild(buddy(true));
-  p.appendChild(el('div','big',now&&!was?yarnSvg(D.levels.filter(lvDone).length).replace('<svg','<svg width="120" height="120"'):'⭐'));
+  p.appendChild(el('div','big',now&&!was?yarnSvg(lv.S,got(lv.S)).replace('<svg','<svg width="120" height="120"'):'⭐'));
   const nx=el('button','go','✓'); nx.setAttribute('aria-label','Verder'); nx.style.animation='none';
-  nx.onclick=()=>{ if(now) mapScreen(); else levelScreen(lv); };
+  nx.onclick=()=>{ if(now) stationScreen(lv.S); else levelScreen(lv); };
   p.appendChild(nx); view.appendChild(p);
   confetti(); jump();
-  if(all&&!S.finished){ S.finished=true; save(); await play([pick(PRAISE),'nl-finish']); }
-  else if(now&&!was) await play([pick(PRAISE),'nl-done']);
-  else await play(pick(PRAISE));
+  await celebrate(lv,was);
 }
 
 /* ---------- الاستكشاف ---------- */
@@ -405,10 +491,10 @@ function explore(lv,a,items,need){
       await play(it.say,{mouth:it.mouth});
       if(it.after) it.after(c);
       // الاستكشاف لا يُغلق نفسه: يُحسب منجزًا ويحتفل، ويبقى الطفل يلمس ما يشاء
-      if(seen.size>=need&&!actDone(lv.n,a)){
-        const was=lvDone(lv); S.done[lv.n+':'+a]=true; save();
+      if(seen.size>=need&&!actDone(lv,a)){
+        const was=lvDone(lv); markDone(lv,a);
         await wait(250); confetti(); jump(); ok.style.animation='';
-        await play(lvDone(lv)&&!was?[pick(PRAISE),'nl-done']:pick(PRAISE));
+        await celebrate(lv,was);
       }
     };
     (it.row?it.row:host).appendChild(c);
@@ -430,6 +516,7 @@ function quiz(lv,a,rounds,make){
     if(r.show) stage.appendChild(r.show);
     let sayB=null;
     if(r.prompt){ sayB=el('button','say','🔊'); sayB.setAttribute('aria-label','Nog eens'); sayB.onclick=()=>play(r.prompt,{mouth:r.pmouth}); stage.appendChild(sayB); }
+    if(r.hint){ const hb=el('button','say hintb','🔊'); hb.setAttribute('aria-label','Hulp'); hb.onclick=()=>play(r.hint); stage.appendChild(hb); }
     const box=el('div',r.cls||'opts'); stage.appendChild(box);
     let locked=false, missed=false;
     r.opts.forEach(o=>{
@@ -460,13 +547,14 @@ function quiz(lv,a,rounds,make){
 /* ---------- الرسم بالإصبع ---------- */
 async function trace(lv,a){
   const prog=actHead(lv,a);
-  const dots=LT.map(()=>{const i=el('i'); prog.appendChild(i); return i;});
+  const LS=lv.letters.map(i=>LTI[i]);
+  const dots=LS.map(()=>{const i=el('i'); prog.appendChild(i); return i;});
   const stage=el('div','trace'); view.appendChild(stage);
   try{ await document.fonts.load('700 200px "Noto Naskh Arabic"'); }catch(e){}
   const N=320; let k=0;
   const step=()=>{
-    if(k>=LT.length) return finish(lv,a);
-    const L=LT[k]; stage.innerHTML='';
+    if(k>=LS.length) return finish(lv,a);
+    const L=LS[k]; stage.innerHTML='';
     const cv=el('canvas'); const dpr=window.devicePixelRatio||1; cv.width=N*dpr; cv.height=N*dpr;
     const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
     const font='700 230px "Noto Naskh Arabic", serif';
@@ -512,17 +600,19 @@ async function trace(lv,a){
 const wordCard=(w,text)=>'<span class="pic">'+w.pic+'</span>'+(text?'<span class="w">'+w.ar+'</span><span class="nl" lang="nl">'+w.nl+'</span>':'');
 const sylOf=(l,v,long)=>SY.find(s=>s.l===l&&s.v===v&&s.long===long);
 const RUN={
-  'explore-words':(lv,a)=>explore(lv,a,D.words.map(w=>({html:wordCard(w,true),say:w.id,label:w.nl})),12),
+  'explore-words':(lv,a)=>explore(lv,a,W0.map(w=>({html:wordCard(w,true),say:w.id,label:w.nl})),12),
   'play-words':(lv,a)=>{
-    const order=shuffle(D.words);
-    quiz(lv,a,8,k=>{ const t=order[k], others=shuffle(D.words.filter(w=>w!==t)).slice(0,2);
+    const order=shuffle(W0);
+    quiz(lv,a,8,k=>{ const t=order[k], others=shuffle(W0.filter(w=>w!==t)).slice(0,2);
       return {prompt:t.id, opts:shuffle([t,...others]).map(w=>({html:wordCard(w),ok:w===t,label:w.nl}))}; });
   },
-  'explore-letters':(lv,a)=>explore(lv,a,LT.map(L=>({html:'<span class="lt">'+L.ch+'</span>',say:[L.id,'nl-'+L.id],label:L.nl,
-      after:c=>{ if(!c.querySelector('.pic')) c.insertAdjacentHTML('beforeend','<span class="pic" style="font-size:40px">'+W[L.word].pic+'</span>'); }})),LT.length),
+  'explore-letters':(lv,a)=>{ const LS=lv.letters.map(i=>LTI[i]);
+    explore(lv,a,LS.map(L=>({html:'<span class="lt">'+L.ch+'</span>',say:[L.id,'nl-'+L.id],label:L.nl,
+      after:c=>{ if(L.word&&!c.querySelector('.pic')) c.insertAdjacentHTML('beforeend','<span class="pic" style="font-size:40px">'+W[L.word].pic+'</span>'); }})),LS.length); },
   'play-start':(lv,a)=>{
-    const pool=shuffle(LT.flatMap(L=>L.start.map(w=>[L,W[w]])));
-    quiz(lv,a,8,k=>{ const [L,w]=pool[k%pool.length], others=shuffle(LT.filter(x=>x!==L)).slice(0,2);
+    const LS=lv.letters.map(i=>LTI[i]);
+    const pool=shuffle(LS.flatMap(L=>L.start.map(w=>[L,W[w]])));
+    quiz(lv,a,8,k=>{ const [L,w]=pool[k%pool.length], others=shuffle(LS.filter(x=>x!==L)).slice(0,2);
       const show=el('div','show','<span class="pic" style="font-size:90px">'+w.pic+'</span>');
       return {prompt:w.id, show, opts:shuffle([L,...others]).map(x=>({html:'<span class="lt">'+x.ch+'</span>',ok:x===L,label:x.nl}))}; });
   },
@@ -539,8 +629,8 @@ const RUN={
       return {prompt:t.id, pmouth:null, opts:shuffle(['a','i','u']).map(x=>{const s=sylOf(l,x,false); return {html:mk(s),ok:s===t,amouth:x};})}; });
   },
   'play-length':(lv,a)=>{
-    let last=null;
-    quiz(lv,a,8,k=>{ let s; do{ s=pick(SY); }while(s===last); last=s;
+    let last=null; const pool=lv.syl?lv.syl.map(i=>SYI[i]):SY0;
+    quiz(lv,a,8,k=>{ let s; do{ s=pick(pool); }while(s===last); last=s;
       const show=el('div','show','');
       return {prompt:s.id, show, cls:'baskets',
         reveal:()=>{ show.innerHTML=mk(s); },
@@ -553,15 +643,71 @@ const RUN={
   }
 };
 
+/* ---------- المحطة ١: القراءة ---------- */
+Object.assign(RUN,{
+  'syl':(lv,a)=>explore(lv,a,lv.syl.map(i=>{ const x=SYI[i]; return {html:ink(x.ar),say:i,mouth:x.v,label:x.ar}; }),lv.syl.length),
+  'stop':(lv,a)=>explore(lv,a,lv.stop.map(i=>{ const x=item(i);
+      return {html:ink(x.ar)+(x.pic?'<span class="pic small">'+x.pic+'</span>':''),say:i,label:x.ar}; }),lv.stop.length),
+  'read':(lv,a)=>readWords(lv,a),
+  'hear':(lv,a)=>{
+    const order=shuffle(lv.hear);
+    quiz(lv,a,Math.min(8,order.length+2),k=>{ const t=order[k%order.length], kind=!!W[t];
+      const same=lv.hear.filter(i=>i!==t&&!!W[i]===kind), rest=lv.hear.filter(i=>i!==t&&!!W[i]!==kind);
+      const others=shuffle(same).concat(shuffle(rest)).slice(0,2);
+      return {prompt:t, opts:shuffle([t,...others]).map(i=>({html:ink(item(i).ar),ok:i===t,cls:'card wcard'}))}; });
+  },
+  'listen':(lv,a)=>{
+    const order=shuffle(lv.listen);
+    quiz(lv,a,Math.min(8,order.length+2),k=>{ const t=order[k%order.length], others=shuffle(lv.listen.filter(i=>i!==t)).slice(0,2);
+      return {prompt:t, opts:shuffle([t,...others]).map(i=>({html:'<span class="pic">'+W[i].pic+'</span>',ok:i===t,label:W[i].nl}))}; });
+  },
+  'find':(lv,a)=>{
+    const order=shuffle(lv.find);
+    quiz(lv,a,Math.min(8,order.length+2),k=>{ const t=order[k%order.length], others=shuffle(lv.find.filter(i=>i!==t)).slice(0,2);
+      const show=el('div','show',ink(W[t].ar,'big'));
+      return {show, hint:t, opts:shuffle([t,...others]).map(i=>({html:'<span class="pic">'+W[i].pic+'</span>',ok:i===t,label:W[i].nl,after:t}))}; });
+  }
+});
+
+/* اقرأ مقطعًا مقطعًا: الصورة والكلمة مسموعة أولًا (المعنى قبل القراءة)، ثم يلمس الطفل الأجزاء من اليمين
+   فيسمع الكلمة تُبنى (نَ ← نَبَا ← نَبَاتْ)، ثم يلمس الكلمة كاملة */
+function readWords(lv,a){
+  const prog=actHead(lv,a);
+  const dots=lv.read.map(()=>{const i=el('i'); prog.appendChild(i); return i;});
+  const stage=el('div','reader'); view.appendChild(stage);
+  let k=0;
+  const step=async first=>{
+    if(k>=lv.read.length) return finish(lv,a);
+    const r=lv.read[k], w=W[r.w]; stage.innerHTML='';
+    const pic=el('button','card picc','<span class="pic">'+w.pic+'</span>'); pic.setAttribute('aria-label',w.nl);
+    pic.onclick=()=>play(r.w); stage.appendChild(pic);
+    const row=el('div','parts'); stage.appendChild(row);
+    const whole=el('button','card wcard whole',ink(w.ar,'big')); whole.disabled=true; stage.appendChild(whole);
+    let at=0;
+    const btns=r.parts.map((p,i)=>{ const b=el('button','card part',ink(p)); b.disabled=true;
+      b.onclick=async()=>{ if(i!==at) return; at++; b.classList.add('seen'); b.classList.remove('next');
+        jump(); await play(at<r.parts.length?'r-'+r.w+'-'+at:r.w);
+        if(at<r.parts.length){ btns[at].disabled=false; btns[at].classList.add('next'); }
+        else { whole.disabled=false; whole.classList.add('next'); } };
+      row.appendChild(b); return b; });
+    whole.onclick=async()=>{ whole.classList.remove('next'); whole.classList.add('ok'); whole.disabled=true; dots[k].classList.add('on'); jump();
+      await play([r.w,pick(PRAISE)]); await wait(300); k++; step(false); };
+    if(first) await play(ACTS[a].intro);
+    await play(r.w);
+    btns[0].disabled=false; btns[0].classList.add('next');
+  };
+  step(true);
+}
+
 /* ---------- لولي الأمر ---------- */
 const dlg=document.getElementById('parent');
 document.getElementById('parentBtn').onclick=()=>{
-  document.getElementById('pProgress').innerHTML='<p><b>Voortgang</b></p><ul>'+D.levels.map(lv=>
-    '<li>'+lv.icon+' '+esc(lv.nl)+': '+lv.acts.filter(a=>actDone(lv.n,a)).length+' / '+lv.acts.length+(lvDone(lv)?' ✓':'')+'</li>').join('')+'</ul>';
+  document.getElementById('pProgress').innerHTML='<p><b>Voortgang</b></p>'+ST.map(st=>'<p>'+st.icon+' <b>'+esc(st.nl)+'</b></p><ul>'+st.levels.map(lv=>
+    '<li>'+lv.icon+' '+esc(lv.nl)+': '+lv.acts.filter(a=>actDone(lv,a)).length+' / '+lv.acts.length+(lvDone(lv)?' ✓':'')+'</li>').join('')+'</ul>').join('');
   dlg.showModal();
 };
 document.getElementById('closeBtn').onclick=()=>dlg.close();
-document.getElementById('resetBtn').onclick=()=>{ if(confirm('Alle voortgang wissen?')){ S={done:{},finished:false}; save(); dlg.close(); mapScreen(); } };
+document.getElementById('resetBtn').onclick=()=>{ if(confirm('Alle voortgang wissen?')){ S={done:{},finished:{}}; save(); dlg.close(); worldScreen(); } };
 
 startScreen();
 </script>
